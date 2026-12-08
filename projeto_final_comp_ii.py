@@ -7,9 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1dpBDZAIG_7jciVuHfAIwluCHknlzF58S
 """
 
-!pip install -q streamlit reportlab pandas numpy matplotlib
-!wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O cloudflared
-!chmod +x cloudflared
+
 
 # Commented out IPython magic to ensure Python compatibility.
 # %%writefile app.py
@@ -698,20 +696,7 @@ Original file is located at
 # if __name__ == "__main__":
 #     main()
 
-import time, subprocess, re
-
-# 1. Inicia o Streamlit em segundo plano sem travar na tela de e-mail
-subprocess.Popen(["streamlit", "run", "app.py", "--server.port", "8501", "--server.headless", "true"])
-time.sleep(3)
-
-# 2. Abre o túnel gratuito do Cloudflare e exibe o link clicável
-tunnel = subprocess.Popen(
-    ["./cloudflared", "tunnel", "--url", "http://localhost:8501"],
-    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
-)
-
-for linha in tunnel.stdout:
-    match = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", linha)
+A-Z0-9-]+\.trycloudflare\.com", linha)
     if match:
         print(f"\n✅ Seu aplicativo está online! Clique no link abaixo:\n{match.group(0)}\n")
         break
