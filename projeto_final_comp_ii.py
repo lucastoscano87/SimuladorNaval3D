@@ -695,8 +695,6 @@ Original file is located at
 # 
 # if __name__ == "__main__":
 #     main()
-
-A-Z0-9-]+\.trycloudflare\.com", linha)
     if match:
         print(f"\n✅ Seu aplicativo está online! Clique no link abaixo:\n{match.group(0)}\n")
         break
